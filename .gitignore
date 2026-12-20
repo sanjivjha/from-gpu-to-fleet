@@ -1,0 +1,3 @@
+sources/fulltext/
+__pycache__/
+*.pyc
