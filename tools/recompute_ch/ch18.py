@@ -652,3 +652,18 @@ def ch18_elec_at_list():
     gpu = _usd_per_mtok(tps / 8, price=PROPOSED["SYS-PRICE-TOG-B200"][1])
     assert round(100 * elec / gpu, 1) == 1.6, elec / gpu
     return elec / gpu
+
+
+def ch18_r1_gain_available():
+    """Release check, 20 Dec 2026: MLCommons' 5.7x counts a preview Vera Rubin row; among available systems the gain is 3.0x."""
+    import json, os
+    p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "sources", "fulltext", "mlperf",
+                     "mlperf_inference_v6.1_summary_results.json")
+    rows = [r for r in json.load(open(p, encoding="utf-8")).values()
+            if r.get("Division") == "closed" and r.get("Scenario") == "Server" and "deepseek" in str(r.get("Model")).lower()]
+    avail = max(rows_ for rows_ in (r["Result"] / r["total_accelerators"] for r in rows if r["Availability"] == "available"))
+    sys_ = _value("BEN-MLP61-R1-B300-SRV-SYS")
+    assert abs(avail * 8 - sys_) < 1, avail
+    g = sys_ / 8 / _value("BEN-MLP51-R1-GB300-SRV")
+    assert round(g, 1) == 3.0 == _value("DER-CH18-R1-GAIN-AVAIL"), g
+    return g

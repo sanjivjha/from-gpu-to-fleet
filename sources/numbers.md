@@ -1078,6 +1078,34 @@
 | MOD-GPTOSS-ATTN-SINK | true | flag (architecture) | gpt-oss attention: one learned sink logit per head. Quote (model card Sec. 2.2, "Attention" paragraph): "Each attention head has a learned bias in the denominator of the softmax, similar to off-by-one attention and attention sinks", continuing "which enables the attention mechanism to pay no attention to any tokens" | https://arxiv.org/abs/2508.10925 | 2025-08-05 (model card); full text read 2026-12-07 | [vendor spec] (model card) | B1-3 |
 
 
+## Book 1 activation-function additions
+| ID | Value | Unit | What it is | Source URL | Source date | Label | Chapters |
+|---|---|---|---|---|---|---|---|
+| PAP-SHAZEER-LOGPPL-RELU | 1.677 | log-ppl | T5-base plain ReLU FFN, held-out log-perplexity at 524,288 steps, Table 1 | https://arxiv.org/abs/2002.05202 | 2020-02-12 | [paper] | B1 5 |
+| PAP-SHAZEER-LOGPPL-GELU | 1.679 | log-ppl | same, plain GELU FFN | https://arxiv.org/abs/2002.05202 | 2020-02-12 | [paper] | B1 5 |
+| PAP-SHAZEER-LOGPPL-SWISH | 1.683 | log-ppl | same, plain Swish FFN | https://arxiv.org/abs/2002.05202 | 2020-02-12 | [paper] | B1 5 |
+| PAP-SHAZEER-LOGPPL-BILINEAR | 1.648 | log-ppl | same, gated with no nonlinearity | https://arxiv.org/abs/2002.05202 | 2020-02-12 | [paper] | B1 5 |
+| PAP-SHAZEER-LOGPPL-SWIGLU | 1.636 | log-ppl | same, SwiGLU | https://arxiv.org/abs/2002.05202 | 2020-02-12 | [paper] | B1 5 |
+| PAP-SHAZEER-LOGPPL-GEGLU | 1.633 | log-ppl | same, GEGLU | https://arxiv.org/abs/2002.05202 | 2020-02-12 | [paper] | B1 5 |
+| PAP-SHAZEER-DFF | 3,072 → 2,048 | width | d_ff reduced by 2/3 for three-matrix layers at d = 768 (§3.1) | https://arxiv.org/abs/2002.05202 | 2020-02-12 | [paper] | B1 5 |
+| PAP-GELU-TANH-C | 0.044715 | constant | GELU tanh approximation constant | https://arxiv.org/abs/1606.08415 | 2016-06-27 | [paper] | B1 1 |
+| PAP-GELU-SIG-C | 1.702 | constant | GELU sigmoid approximation x·σ(1.702x) | https://arxiv.org/abs/1606.08415 | 2016-06-27 | [paper] | B1 1 |
+| PAP-FISHMAN-DIVERGE | ~200 | B tokens | Llama2-7B FP8 run diverges after about 200B tokens (SwiGLU outliers) | https://arxiv.org/abs/2409.12517 | 2024-09-19 | [paper] | B1 5 |
+| PAP-FISHMAN-TPUT | 33.52 | % | Smooth-SwiGLU FP8 throughput gain over BF16 (abstract: "up to 34%") | https://arxiv.org/abs/2409.12517 | 2024-09-19 | [paper] | B1 5 |
+| PAP-SUN-MASSIVE-L2-7B | 2,622 vs 0.2 | value | LLaMA2-7B top hidden-state magnitude against median, Table 1 | https://arxiv.org/abs/2402.17762 | 2024-02-27 | [paper] | B1 5; B2 10 |
+| PAP-PRIMER-4X | 4 | × | Primer training-cost reduction at 500M parameters on C4 | https://arxiv.org/abs/2109.08668 | 2021-09-17 | [paper] | B1 5 |
+| PAP-FA3-SFU | 3.9 | TFLOPS | H100 SXM5 special-function (exp) throughput, against 989 TFLOPS FP16 matmul (§3) | https://arxiv.org/abs/2407.08608 | 2024-07-11 | [paper] | B1 5 |
+| MOD-GPTOSS-SWIGLU-LIMIT | 7.0 | limit | gpt-oss `swiglu_limit` | https://huggingface.co/openai/gpt-oss-120b | 2025-08-05 | [config] | B1 5, 11 |
+| MOD-GPTOSS-SWIGLU-ALPHA | 1.702 | constant | gpt-oss gate α; `GptOssConfig` default, NOT in config.json | https://github.com/huggingface/transformers | 2025-08-05 | [code] | B1 5 |
+| MOD-DSV4PRO-SWIGLU-LIMIT | 10.0 | limit | DeepSeek-V4-Pro `swiglu_limit`; report §4.2.3 | https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro | 2026-04 | [config] | B1 5 |
+| MOD-NEMOH-8B-ACT | relu2 | name | Nemotron-H 8B `mlp_hidden_act` | https://huggingface.co/nvidia/Nemotron-H-8B-Base-8K | 2025 | [config] | B1 5, 8 |
+| MOD-NEMOH-8B-FFN | 21,504 | width | Nemotron-H 8B intermediate size at d = 4,096 | https://huggingface.co/nvidia/Nemotron-H-8B-Base-8K | 2025 | [config] | B1 5 |
+| MOD-APERTUS-8B-ACT | xielu | name | Apertus 8B `hidden_act` | https://huggingface.co/swiss-ai/Apertus-8B-2509 | 2025-09 | [config] | B1 5, 8 |
+| MOD-APERTUS-8B-FFN | 21,504 | width | Apertus 8B intermediate size at d = 4,096 | https://huggingface.co/swiss-ai/Apertus-8B-2509 | 2025-09 | [config] | B1 5 |
+| MOD-GEMMA2-9B-ACT | gelu_pytorch_tanh | name | Gemma 2 9B `hidden_activation` (GeGLU) | https://arxiv.org/abs/2408.00118 | 2024-06 | [config] | B1 5, 8 |
+| MOD-GEMMA3N-E4B-SPARSITY | 0.95 × 10 of 35 | pattern | Gemma 3n E4B `activation_sparsity_pattern`, layers 0–9 | https://huggingface.co/google/gemma-3n-E4B-it | 2025 | [config] | B1 5; B2 |
+
+
 ## Part II additions, book-rules edit (17 Dec 2026; scope partII, Chapters 7 to 13)
 | ID | Value | Unit | What it is | Source URL | Source date | Label | Chapters |
 |---|---|---|---|---|---|---|---|
@@ -1110,7 +1138,7 @@
 | PAP-DSV4-KV-GQA | ~2 | % | DeepSeek: "DeepSeek v4 requires roughly 2% the cache size" of GQA with 8 heads in BF16; reproduced by DER-CH08-DSV4-VS-GQA8 with d_h = 128 | https://huggingface.co/blog/deepseekv4 | 2026-04-24 | [vendor claim] | 8 |
 
 
-## Book-rules pass additions, Part I (17 Dec 2026)
+## Book-rules pass additions, Part I
 | ID | Value | Unit | What it is | Source URL | Source date | Label | Chapters |
 |---|---|---|---|---|---|---|---|
 | HW-RUBIN-HBM | 288 | GB | NVIDIA Rubin GPU (Vera Rubin NVL72): HBM4 per GPU. Spec table: "288 GB HBM4" | https://www.nvidia.com/en-us/data-center/vera-rubin-nvl72/ | 2026-12-17 (accessed) | [vendor spec] | 3, 6 |
@@ -1138,4 +1166,10 @@
 | HW-RUBIN-NVL72-GPUS | 72 | GPUs per rack | Vera Rubin NVL72: "72 Rubin GPUs and 36 Vera CPUs" | https://www.nvidia.com/en-us/data-center/vera-rubin-nvl72/ | 2026-12-17 (accessed; page dated 2026-10-21) | [vendor spec] | 14, 15 |
 | HW-RUBIN-NVLINK | 3 | TB/s per GPU, both directions | Rubin GPU NVLink 6, spec table "NVLink Bandwidth ... 3 TB/s" (Superchip 6 TB/s, rack 216 TB/s). Shipping figure; the preliminary target was 3.6 TB/s, revised on NVIDIA's page in September 2026 (reported and confirmed in October 2026) (NVIDIA: preliminary targets replaced by what the system sustains in volume production) | https://www.nvidia.com/en-us/data-center/vera-rubin-nvl72/ ; https://wccftech.com/nvidia-official-statement-on-vera-rubin-spec-change/ | 2026-12-17 (accessed); revision reported 2026-10-29 | [vendor spec] | 14, 15 |
 | HW-RUBIN-NVL72-NVLINK | 216 | TB/s per rack | Vera Rubin NVL72 NVLink bandwidth, spec table (72 × 3 TB/s); preliminary 260 TB/s | https://www.nvidia.com/en-us/data-center/vera-rubin-nvl72/ | 2026-12-17 (accessed) | [vendor spec] | 14 |
+
+
+## Release check additions (20 Dec 2026)
+| ID | Value | Unit | What | Source | Date | Type | Chapters |
+|---|---|---|---|---|---|---|---|
+| BEN-MLP61-R1-B300-SRV-SYS | 70,771.7 | tokens/s (system) | MLPerf Inference v6.1 datacenter closed, DeepSeek-R1, Server: best available system per accelerator, GigaComputing, 8 × NVIDIA B300-SXM-270GB (8,846.5 per GPU). The best row overall is a preview Vera Rubin NVL system (Nebius, 36 GPUs, 591,368 tokens/s, 16,427 per GPU) | https://raw.githubusercontent.com/mlcommons/inference_results_v6.1/main/summary.json | 2026-09-16 (read 2026-12-20) | [MLPerf] | 18 |
 
